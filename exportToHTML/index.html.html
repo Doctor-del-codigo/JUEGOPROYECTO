@@ -1,0 +1,100 @@
+<html>
+<head>
+<title>index.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bababa;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+index.html</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;!DOCTYPE </span><span class="s2">html</span><span class="s0">&gt;</span>
+<span class="s0">&lt;html </span><span class="s2">lang</span><span class="s3">=&quot;en&quot;</span><span class="s0">&gt;</span>
+<span class="s0">&lt;head&gt;</span>
+    <span class="s0">&lt;meta </span><span class="s2">charset</span><span class="s3">=&quot;UTF-8&quot;</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;meta </span><span class="s2">http-equiv</span><span class="s3">=&quot;X-UA-Compatible&quot; </span><span class="s2">content</span><span class="s3">=&quot;IE=edge&quot;</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;meta </span><span class="s2">name</span><span class="s3">=&quot;viewport&quot; </span><span class="s2">content</span><span class="s3">=&quot;width=device-width, initial-scale=1.0&quot;</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;title&gt;</span><span class="s1">Piedra/Papel/Tijera</span><span class="s0">&lt;/title&gt;</span>
+
+
+    <span class="s0">&lt;link </span><span class="s2">rel</span><span class="s3">=&quot;stylesheet&quot; </span><span class="s2">href</span><span class="s3">=&quot;styles.css&quot;</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;/head&gt;</span>
+<span class="s0">&lt;body&gt;</span>
+
+<span class="s0">&lt;header </span><span class="s2">class</span><span class="s3">=&quot;header&quot;</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;h2 </span><span class="s2">class</span><span class="s3">=&quot;header_title&quot;</span><span class="s0">&gt;</span><span class="s1">Piedra, Papel o Tijera</span><span class="s0">&lt;/h2&gt;</span>
+<span class="s0">&lt;/header&gt;</span>
+
+<span class="s0">&lt;main </span><span class="s2">class</span><span class="s3">=&quot;main_container&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- Container vs --&gt;</span>
+    <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;vs_container&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;player&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;img </span><span class="s2">id</span><span class="s3">=&quot;player1&quot; </span><span class="s2">src</span><span class="s3">=&quot;./img/persona.svg&quot; </span><span class="s2">alt</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;p&gt;</span><span class="s1">Player 1</span><span class="s0">&lt;/p&gt;</span>
+            <span class="s0">&lt;p </span><span class="s2">id</span><span class="s3">=&quot;ptos_player1&quot;</span><span class="s0">&gt;</span><span class="s1">0</span><span class="s0">&lt;/p&gt;</span>
+        <span class="s0">&lt;/div&gt;</span>
+
+        <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;vs&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;h3 </span><span class="s2">id</span><span class="s3">=&quot;result&quot;</span><span class="s0">&gt;</span><span class="s1">VS</span><span class="s0">&lt;/h3&gt;</span>
+        <span class="s0">&lt;/div&gt;</span>
+
+        <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;player&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;img </span><span class="s2">id</span><span class="s3">=&quot;player2&quot; </span><span class="s2">src</span><span class="s3">=&quot;./img/cpu.svg&quot; </span><span class="s2">alt</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;p&gt;</span><span class="s1">Player 2</span><span class="s0">&lt;/p&gt;</span>
+            <span class="s0">&lt;p </span><span class="s2">id</span><span class="s3">=&quot;ptos_player2&quot;</span><span class="s0">&gt;</span><span class="s1">0</span><span class="s0">&lt;/p&gt;</span>
+        <span class="s0">&lt;/div&gt;</span>
+
+    <span class="s0">&lt;/div&gt;</span>
+
+
+    <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;game_container&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;game_options&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;button </span><span class="s2">id</span><span class="s3">=&quot;piedra&quot; </span><span class="s2">class</span><span class="s3">=&quot;option_piedra&quot;</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;img </span><span class="s2">src</span><span class="s3">=&quot;img/piedra.svg&quot; </span><span class="s2">alt</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;/button&gt;</span>
+            <span class="s0">&lt;button </span><span class="s2">id</span><span class="s3">=&quot;papel&quot; </span><span class="s2">class</span><span class="s3">=&quot;option_papel&quot;</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;img </span><span class="s2">src</span><span class="s3">=&quot;img/papel.svg&quot; </span><span class="s2">alt</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;/button&gt;</span>
+            <span class="s0">&lt;button </span><span class="s2">id</span><span class="s3">=&quot;tijera&quot; </span><span class="s2">class</span><span class="s3">=&quot;option_tijera&quot;</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;img </span><span class="s2">src</span><span class="s3">=&quot;img/tijera.svg&quot; </span><span class="s2">alt</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;/button&gt;</span>
+        <span class="s0">&lt;/div&gt;</span>
+
+        <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;details&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;p&gt;</span><span class="s1">Piedra ganará contra tijera y perderá contra papel</span><span class="s0">&lt;/p&gt;</span>
+            <span class="s0">&lt;p&gt;</span><span class="s1">Papel ganará contra piedra y perderá contra tijera</span><span class="s0">&lt;/p&gt;</span>
+            <span class="s0">&lt;p&gt;</span><span class="s1">Tijera ganará contra papel y perderá contra piedra</span><span class="s0">&lt;/p&gt;</span>
+        <span class="s0">&lt;/div&gt;</span>
+
+    <span class="s0">&lt;/div&gt;</span>
+
+
+    <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;start_game&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;button </span><span class="s2">id</span><span class="s3">=&quot;start_game&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;img </span><span class="s2">src</span><span class="s3">=&quot;img/play.svg&quot; </span><span class="s2">alt</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/button&gt;</span>
+        <span class="s0">&lt;button </span><span class="s2">id</span><span class="s3">=&quot;reset&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;img </span><span class="s2">src</span><span class="s3">=&quot;img/reset.svg&quot; </span><span class="s2">alt</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/button&gt;</span>
+    <span class="s0">&lt;/div&gt;</span>
+
+<span class="s0">&lt;/main&gt;</span>
+
+
+<span class="s0">&lt;script </span><span class="s2">src</span><span class="s3">=&quot;app.js&quot;</span><span class="s0">&gt;&lt;/script&gt;</span>
+<span class="s0">&lt;/body&gt;</span>
+<span class="s0">&lt;/html&gt;</span></pre>
+</body>
+</html>

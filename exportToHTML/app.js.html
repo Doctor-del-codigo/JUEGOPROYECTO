@@ -1,0 +1,134 @@
+<html>
+<head>
+<title>app.js</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+app.js</font>
+</center></td></tr></table>
+<pre><span class="s0">// Opciones</span>
+<span class="s2">var </span><span class="s1">opt_piedra </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;piedra&quot;</span><span class="s3">);</span>
+<span class="s2">var </span><span class="s1">opt_papel </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;papel&quot;</span><span class="s3">);</span>
+<span class="s2">var </span><span class="s1">opt_tijera </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;tijera&quot;</span><span class="s3">);</span>
+<span class="s0">// Iniciar Juego</span>
+<span class="s2">var </span><span class="s1">start </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;start_game&quot;</span><span class="s3">);</span>
+<span class="s0">// Jugadores</span>
+<span class="s2">var </span><span class="s1">img_opt_player1 </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;player1&quot;</span><span class="s3">);</span>
+<span class="s2">var </span><span class="s1">img_opt_player2 </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;player2&quot;</span><span class="s3">);</span>
+<span class="s0">//Recuento</span>
+<span class="s2">var </span><span class="s1">ptos_player1 </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;player1&quot;</span><span class="s3">).</span><span class="s1">innerText</span><span class="s3">;</span>
+<span class="s2">var </span><span class="s1">ptos_player2 </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;player2&quot;</span><span class="s3">).</span><span class="s1">innerText</span><span class="s3">;</span>
+<span class="s0">// Play</span>
+<span class="s2">var </span><span class="s1">select_player1</span><span class="s3">;</span>
+<span class="s2">var </span><span class="s1">select_player2</span><span class="s3">;</span>
+<span class="s2">var </span><span class="s1">vs</span><span class="s3">;</span>
+
+<span class="s1">start</span><span class="s3">.</span><span class="s1">onclick </span><span class="s3">= </span><span class="s2">function</span><span class="s3">(){</span>
+    <span class="s1">select_player2 </span><span class="s3">= </span><span class="s1">opt_random</span><span class="s3">(</span><span class="s1">val_opt_random</span><span class="s3">.</span><span class="s1">toString</span><span class="s3">());</span>
+    <span class="s1">display_option_player2</span><span class="s3">(</span><span class="s1">select_player2</span><span class="s3">);</span>
+    <span class="s1">game_vs</span><span class="s3">(</span><span class="s1">select_player1</span><span class="s3">,</span><span class="s1">select_player2</span><span class="s3">);</span>
+
+    <span class="s1">console</span><span class="s3">.</span><span class="s1">log</span><span class="s3">(</span><span class="s1">select_player1</span><span class="s3">,</span><span class="s1">select_player2</span><span class="s3">.</span><span class="s1">toString</span><span class="s3">());</span>
+<span class="s3">}</span>
+
+<span class="s0">// Player 1</span>
+
+<span class="s1">opt_piedra</span><span class="s3">.</span><span class="s1">onclick </span><span class="s3">= </span><span class="s2">function </span><span class="s3">() {</span>
+    <span class="s1">select_player1 </span><span class="s3">= </span><span class="s4">&quot;piedra&quot;</span><span class="s3">;</span>
+    <span class="s1">img_opt_player1</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/piedra_izquierda.svg&quot;</span><span class="s3">;</span>
+    <span class="s1">img_opt_player2</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/cpu.svg&quot;</span><span class="s3">;</span>
+<span class="s3">}</span>
+
+<span class="s1">opt_papel</span><span class="s3">.</span><span class="s1">onclick </span><span class="s3">= </span><span class="s2">function </span><span class="s3">() {</span>
+    <span class="s1">select_player1 </span><span class="s3">= </span><span class="s4">&quot;papel&quot;</span><span class="s3">;</span>
+    <span class="s1">img_opt_player1</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/papel_izquierda.svg&quot;</span><span class="s3">;</span>
+    <span class="s1">img_opt_player2</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/cpu.svg&quot;</span><span class="s3">;</span>
+<span class="s3">}</span>
+
+<span class="s1">opt_tijera</span><span class="s3">.</span><span class="s1">onclick </span><span class="s3">= </span><span class="s2">function </span><span class="s3">() {</span>
+    <span class="s1">select_player1 </span><span class="s3">= </span><span class="s4">&quot;tijera&quot;</span><span class="s3">;</span>
+    <span class="s1">img_opt_player1</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/tijera_izquierda.svg&quot;</span><span class="s3">;</span>
+    <span class="s1">img_opt_player2</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/cpu.svg&quot;</span><span class="s3">;</span>
+<span class="s3">}</span>
+
+<span class="s0">//Player 2 CPU</span>
+
+<span class="s2">var </span><span class="s1">val_opt_random </span><span class="s3">= [</span><span class="s4">&quot;piedra&quot;</span><span class="s3">,</span><span class="s4">&quot;papel&quot;</span><span class="s3">,</span><span class="s4">&quot;tijera&quot;</span><span class="s3">];</span>
+<span class="s2">function </span><span class="s1">opt_random</span><span class="s3">() {</span>
+    <span class="s2">return </span><span class="s3">[</span><span class="s1">...val_opt_random</span><span class="s3">]</span>
+        <span class="s3">.</span><span class="s1">sort</span><span class="s3">(()=&gt;</span><span class="s1">Math</span><span class="s3">.</span><span class="s1">random</span><span class="s3">() &gt; </span><span class="s5">0.5 </span><span class="s3">? </span><span class="s5">1</span><span class="s3">:-</span><span class="s5">1</span><span class="s3">)</span>
+        <span class="s3">.</span><span class="s1">slice</span><span class="s3">(</span><span class="s5">0</span><span class="s3">,</span><span class="s5">1</span><span class="s3">);</span>
+<span class="s3">}</span>
+
+<span class="s2">function </span><span class="s1">game_vs</span><span class="s3">(</span><span class="s1">select_player1</span><span class="s3">,</span><span class="s1">select_player2</span><span class="s3">){</span>
+
+    <span class="s2">if </span><span class="s3">(</span><span class="s1">select_player1 </span><span class="s3">== </span><span class="s4">&quot;piedra&quot;</span><span class="s3">) {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">select_player2 </span><span class="s3">== </span><span class="s4">&quot;piedra&quot;</span><span class="s3">) {</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;same&quot;</span><span class="s3">;</span>
+        <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">select_player2 </span><span class="s3">== </span><span class="s4">&quot;papel&quot;</span><span class="s3">) {</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;p2win&quot;</span><span class="s3">;</span>
+        <span class="s3">}</span><span class="s2">else </span><span class="s3">{</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;p1win&quot;</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">select_player1 </span><span class="s3">== </span><span class="s4">&quot;papel&quot;</span><span class="s3">) {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">select_player2 </span><span class="s3">== </span><span class="s4">&quot;papel&quot;</span><span class="s3">) {</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;same&quot;</span><span class="s3">;</span>
+        <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">select_player2 </span><span class="s3">== </span><span class="s4">&quot;tijera&quot;</span><span class="s3">) {</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;p2win&quot;</span><span class="s3">;</span>
+        <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;p1win&quot;</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">select_player1 </span><span class="s3">== </span><span class="s4">&quot;tijera&quot;</span><span class="s3">) {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">select_player2 </span><span class="s3">== </span><span class="s4">&quot;tijera&quot;</span><span class="s3">) {</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;same&quot;</span><span class="s3">;</span>
+        <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">select_player2 </span><span class="s3">== </span><span class="s4">&quot;piedra&quot;</span><span class="s3">) {</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;p2win&quot;</span><span class="s3">;</span>
+        <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+            <span class="s1">vs </span><span class="s3">= </span><span class="s4">&quot;p1win&quot;</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+
+    <span class="s2">if </span><span class="s3">(</span><span class="s1">vs </span><span class="s3">== </span><span class="s4">&quot;p1win&quot;</span><span class="s3">) {</span>
+        <span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;result&quot;</span><span class="s3">).</span><span class="s1">innerText </span><span class="s3">= </span><span class="s4">&quot;Player 1 gana&quot;</span><span class="s3">;</span>
+        <span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;result&quot;</span><span class="s3">).</span><span class="s1">style</span><span class="s3">.</span><span class="s1">color </span><span class="s3">= </span><span class="s4">&quot;#3FA796&quot;</span><span class="s3">;</span>
+        <span class="s1">ptos_player1</span><span class="s3">++;</span>
+        <span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;ptos_player1&quot;</span><span class="s3">).</span><span class="s1">innerText </span><span class="s3">= </span><span class="s1">ptos_player1</span><span class="s3">;</span>
+    <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">vs </span><span class="s3">== </span><span class="s4">&quot;same&quot;</span><span class="s3">) {</span>
+        <span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;result&quot;</span><span class="s3">).</span><span class="s1">innerText </span><span class="s3">= </span><span class="s4">&quot;Empate&quot;</span><span class="s3">;</span>
+        <span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;result&quot;</span><span class="s3">).</span><span class="s1">style</span><span class="s3">.</span><span class="s1">color </span><span class="s3">= </span><span class="s4">&quot;#FEC260&quot;</span><span class="s3">;</span>
+    <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">vs </span><span class="s3">== </span><span class="s4">&quot;p2win&quot;</span><span class="s3">) {</span>
+        <span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;result&quot;</span><span class="s3">).</span><span class="s1">innerText </span><span class="s3">= </span><span class="s4">&quot;Player 2 gana&quot;</span><span class="s3">;</span>
+        <span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;result&quot;</span><span class="s3">).</span><span class="s1">style</span><span class="s3">.</span><span class="s1">color </span><span class="s3">= </span><span class="s4">&quot;#A10035&quot;</span><span class="s3">;</span>
+        <span class="s1">ptos_player2</span><span class="s3">++;</span>
+        <span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">&quot;ptos_player2&quot;</span><span class="s3">).</span><span class="s1">innerText </span><span class="s3">= </span><span class="s1">ptos_player2</span><span class="s3">;</span>
+    <span class="s3">}</span>
+<span class="s3">}</span>
+
+<span class="s2">function </span><span class="s1">display_option_player2</span><span class="s3">(</span><span class="s1">select_player2</span><span class="s3">){</span>
+    <span class="s2">if </span><span class="s3">(</span><span class="s1">select_player2 </span><span class="s3">== </span><span class="s4">&quot;piedra&quot;</span><span class="s3">){</span>
+        <span class="s1">img_opt_player2</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/piedra_derecha.svg&quot;</span><span class="s3">;</span>
+    <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">select_player2 </span><span class="s3">== </span><span class="s4">&quot;papel&quot;</span><span class="s3">){</span>
+        <span class="s1">img_opt_player2</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/papel_derecha.svg&quot;</span><span class="s3">;</span>
+    <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+        <span class="s1">img_opt_player2</span><span class="s3">.</span><span class="s1">src </span><span class="s3">= </span><span class="s4">&quot;./img/tijera_derecha.svg&quot;</span><span class="s3">;</span>
+    <span class="s3">}</span>
+<span class="s3">}</span>
+
+<span class="s2">const </span><span class="s1">reload </span><span class="s3">= </span><span class="s1">document</span><span class="s3">.</span><span class="s1">getElementById</span><span class="s3">(</span><span class="s4">'reset'</span><span class="s3">);</span>
+<span class="s1">reload</span><span class="s3">.</span><span class="s1">addEventListener</span><span class="s3">(</span><span class="s4">'click'</span><span class="s3">, </span><span class="s1">_ </span><span class="s3">=&gt; {</span>
+    <span class="s1">location</span><span class="s3">.</span><span class="s1">reload</span><span class="s3">();</span>
+<span class="s3">});</span>
+</pre>
+</body>
+</html>
